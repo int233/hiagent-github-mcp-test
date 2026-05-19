@@ -21,7 +21,7 @@ diff --git a/src/main.py b/src/main.py
 +
      steps = int(total_time / dt)
      voltage = reset_voltage
-@@ -35,4 +43,13 @@ def simulate_lif(
+@@ -35,8 +43,23 @@ def simulate_lif(
      }
  
  
@@ -35,8 +35,6 @@ diff --git a/src/main.py b/src/main.py
 +
 +
  def main():
-@@ -36,7 +53,13 @@ def main():
- def main():
 -    result = simulate_lif()
 +    args = parse_args()
 +    result = simulate_lif(
@@ -48,8 +46,6 @@ diff --git a/src/main.py b/src/main.py
      print("LIF simulation finished.")
      print(f"spike_count={result['spike_count']}")
      print(f"mean_firing_rate_hz={result['mean_firing_rate_hz']:.2f}")
-     print(f"first_spike_times_ms={result['spike_times'][:5].tolist()}")
- 
 diff --git a/tests/test_lif_model.py b/tests/test_lif_model.py
 new file mode 100644
 --- /dev/null
