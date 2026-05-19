@@ -1,0 +1,30 @@
+experiment_id: lif_rate_baseline_001
+course: 类脑工程
+task: 分析 LIF 模型参数对放电频率的影响
+student_id: stu_demo_001
+date: 2026-05-18
+
+[config]
+input_current = 1.6
+tau_m = 20.0
+resistance = 1.0
+threshold = 1.0
+reset_voltage = 0.0
+dt = 1.0
+total_time = 200.0
+
+[run]
+LIF simulation finished.
+spike_count=12
+mean_firing_rate_hz=60.00
+first_spike_times_ms=[19.0, 35.0, 51.0, 67.0, 83.0]
+
+[observation]
+The neuron produced stable periodic spikes under constant input current.
+When input_current was reduced to 0.8, the neuron did not fire.
+When input_current was increased to 2.0, the spike count increased.
+
+[student_reflection]
+I understand that the firing rate increases when input current becomes stronger.
+However, I am still unsure how tau_m changes the first-spike latency and whether the reset voltage affects only the next spike or the entire firing pattern.
+
