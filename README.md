@@ -1,44 +1,31 @@
-# Neural Network Modeling and Computing Static Evidence Demo
+# Assignment 1 Stage 01: Backpropagation Skeleton
 
-This branch is a lightweight GitHub evidence sample for a course project in **神经网络建模与计算**.
+This branch is a deliberately incomplete static-evidence sample for **神经网络建模与计算 / Assignment 1: Backpropagation from Scratch**.
 
-It demonstrates a simple static-analysis-friendly project for the topic **Backpropagation from Scratch**. The code implements a two-layer neural network, explicit `dW` / `db` gradients, a backward pass based on the chain rule, and a numerical gradient check. The platform should treat this branch as static evidence only: it can inspect files, source code, tests, and reports, but it should not claim that the experiment has been fully executed or GPU-validated.
+It is meant for testing whether Double Helix can recognize that a student has started the assignment but has not yet completed the core backpropagation evidence.
 
 ## Course Context
 
 - Course: 神经网络建模与计算
 - Chapter: 第2讲 神经网络与反向传播
 - Project theme: Backpropagation from Scratch
-- Related concepts: chain rule, forward pass, backward pass, `dW`, `db`, loss function, numerical gradient checking
+- Current stage: forward-pass skeleton
 
-## Repository Structure
+## What Exists
 
-```text
-.
-├── README.md
-├── requirements.txt
-├── src/
-│   └── main.py
-├── tests/
-│   └── test_backprop_static.py
-└── reports/
-    └── static_evidence_report.md
-```
+- XOR toy data.
+- Two-layer parameter initialization.
+- `forward_pass`.
+- `binary_cross_entropy`.
+- A minimal test for output shape and loss.
 
-## Quick Start
+## What Is Missing
 
-```bash
-pip install -r requirements.txt
-python src/main.py
-pytest -q
-```
+- `backward_pass` is not implemented.
+- No explicit `dW1`, `db1`, `dW2`, `db2` gradients.
+- No numerical gradient checking.
+- No training loop or loss-reduction evidence.
 
-Expected output includes a scalar loss, gradient tensor shapes, and a small numerical-gradient relative error.
+## Static Evidence Boundary
 
-## Static Evidence Checklist
-
-- The README states the course, chapter, target concept, and branch purpose.
-- The source file contains explicit `forward_pass`, `backward_pass`, `dW1`, `db1`, `dW2`, and `db2` variables.
-- The script prints a numerical gradient check for at least one parameter.
-- The test file checks shape consistency and validates one gradient by finite difference.
-- The report explains why this branch is static evidence and what still requires runtime verification.
+The platform should treat this branch as **incomplete assignment evidence**. It can be used as the first step of a process demonstration, not as a completed submission.

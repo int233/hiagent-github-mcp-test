@@ -1,29 +1,23 @@
-# Backpropagation from Scratch 静态证据报告
+# Stage 01 Static Evidence Report
 
-## 1. 项目背景
+## Status
 
-本分支用于《神经网络建模与计算》第2讲“神经网络与反向传播”的静态证据测试。目标是让平台能够从 GitHub 分支中识别出项目主题、核心代码、梯度变量和最小验证逻辑。
+This branch contains only the forward-pass skeleton for Assignment 1.
 
-## 2. 核心概念
+## Evidence Present
 
-- 前向传播：`forward_pass` 计算 `z1 -> a1 -> z2 -> y_hat`。
-- 链式法则：`backward_pass` 按 `dz2 -> dW2/db2 -> dz1 -> dW1/db1` 展开。
-- 梯度变量：代码中显式给出 `dW1`、`db1`、`dW2`、`db2`。
-- 数值梯度检查：`numerical_gradient` 使用有限差分验证 `W1[0, 0]` 的解析梯度。
+1. XOR data and binary labels.
+2. Two-layer neural-network parameters.
+3. Forward pass from `x -> z1 -> a1 -> z2 -> y_hat`.
+4. A minimal pytest case for output shape and scalar loss.
 
-## 3. 静态分析边界
+## Evidence Missing
 
-平台目前只读取 GitHub 中已推送的文件内容，适合检查：
+1. Chain-rule derivation in code.
+2. Explicit `dW` and `db` variables.
+3. Numerical gradient check.
+4. Training loop and loss curve.
 
-1. 分支是否与项目卡片主题匹配。
-2. README 是否说明课程、章节、概念和运行方式。
-3. 源码是否包含反向传播核心变量和梯度检查。
-4. 测试文件是否提供最小验证。
+## Expected Double Helix Interpretation
 
-平台不应仅凭静态读取判断完整实验结果正确，也不应宣称已经运行训练或完成 GPU 验证。
-
-## 4. 后续可补证据
-
-1. 提交一次真实运行日志，记录 loss、梯度相对误差和测试结果。
-2. 补充一段反思，说明链式法则如何落到 `dW` 和 `db`。
-3. 将该静态分支分析结果绑定到项目卡片，作为作业项目的过程证据。
+The project should be recognized as related to Assignment 1, but completion should be low or partial because the core backpropagation requirement is not implemented.

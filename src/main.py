@@ -45,50 +45,19 @@ def forward_pass(x, params):
 
 
 def backward_pass(y_true, params, cache):
-    m = y_true.shape[0]
-    dz2 = (cache["y_hat"] - y_true) / m
-    dW2 = cache["a1"].T @ dz2
-    db2 = np.sum(dz2, axis=0, keepdims=True)
-
-    da1 = dz2 @ params["W2"].T
-    dz1 = da1 * (1.0 - np.tanh(cache["z1"]) ** 2)
-    dW1 = cache["x"].T @ dz1
-    db1 = np.sum(dz1, axis=0, keepdims=True)
-
-    return {"dW1": dW1, "db1": db1, "dW2": dW2, "db2": db2}
-
-
-def loss_for_parameter(params, x, y, parameter_name, index, value):
-    trial_params = {name: array.copy() for name, array in params.items()}
-    trial_params[parameter_name][index] = value
-    y_hat, _ = forward_pass(x, trial_params)
-    return binary_cross_entropy(y_hat, y)
-
-
-def numerical_gradient(params, x, y, parameter_name="W1", index=(0, 0), epsilon=1e-5):
-    value = params[parameter_name][index]
-    loss_plus = loss_for_parameter(params, x, y, parameter_name, index, value + epsilon)
-    loss_minus = loss_for_parameter(params, x, y, parameter_name, index, value - epsilon)
-    return (loss_plus - loss_minus) / (2.0 * epsilon)
+    """Stage 01 intentionally leaves backpropagation unfinished."""
+    raise NotImplementedError("TODO: implement chain-rule gradients dW1/db1/dW2/db2")
 
 
 def main():
     x, y = make_toy_data()
     params = initialize_parameters()
-    y_hat, cache = forward_pass(x, params)
+    y_hat, _ = forward_pass(x, params)
     loss = binary_cross_entropy(y_hat, y)
-    grads = backward_pass(y, params, cache)
-    numeric = numerical_gradient(params, x, y, "W1", (0, 0))
-    analytic = grads["dW1"][0, 0]
-    relative_error = abs(numeric - analytic) / max(1e-9, abs(numeric) + abs(analytic))
 
-    print("Backpropagation static evidence demo finished.")
+    print("Assignment 1 stage 01 skeleton.")
     print(f"loss={loss:.6f}")
-    print(f"dW1_shape={grads['dW1'].shape}, db1_shape={grads['db1'].shape}")
-    print(f"dW2_shape={grads['dW2'].shape}, db2_shape={grads['db2'].shape}")
-    print(f"numeric_gradient_W1_0_0={numeric:.8f}")
-    print(f"analytic_gradient_W1_0_0={analytic:.8f}")
-    print(f"relative_error={relative_error:.8e}")
+    print("TODO: implement backward_pass, dW/db gradients, and numerical gradient check.")
 
 
 if __name__ == "__main__":
