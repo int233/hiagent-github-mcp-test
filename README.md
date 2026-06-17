@@ -39,6 +39,17 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
+## Static Analysis Test Branch
+
+This branch is intended to test the DoubleHelix static GitHub analysis flow for simple course projects that do not require GPU execution. The analyzer should be able to identify:
+
+- a course/project objective in this README;
+- an executable entry point in `src/main.py`;
+- core logic encapsulated in `simulate_lif`;
+- dependency information in `requirements.txt`;
+- output metrics printed by `main`;
+- minimum validation evidence in `tests/test_lif_simulation.py`.
+
 Expected output:
 
 ```text
@@ -63,4 +74,3 @@ Use this repository to test these GitHub MCP tools:
 ```text
 请读取我的 GitHub 仓库中的 README.md 和 src/main.py，判断这个项目是否适合作为《类脑工程》中“分析 LIF 模型参数对放电频率的影响”的课程项目，并指出还缺少哪些实验记录。
 ```
-
