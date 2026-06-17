@@ -1,6 +1,6 @@
-# Neural Network Modeling and Computing Static Evidence Demo
+# Assignment 1 Stage 02: Single-Point Gradient Check
 
-This branch is a lightweight GitHub evidence sample for a course project in **神经网络建模与计算**.
+This branch is a lightweight GitHub evidence sample for **神经网络建模与计算 / Assignment 1: Backpropagation from Scratch**.
 
 It demonstrates a simple static-analysis-friendly project for the topic **Backpropagation from Scratch**. The code implements a two-layer neural network, explicit `dW` / `db` gradients, a backward pass based on the chain rule, and a numerical gradient check. The platform should treat this branch as static evidence only: it can inspect files, source code, tests, and reports, but it should not claim that the experiment has been fully executed or GPU-validated.
 
@@ -42,3 +42,7 @@ Expected output includes a scalar loss, gradient tensor shapes, and a small nume
 - The script prints a numerical gradient check for at least one parameter.
 - The test file checks shape consistency and validates one gradient by finite difference.
 - The report explains why this branch is static evidence and what still requires runtime verification.
+
+## Stage Boundary
+
+This is stronger than a skeleton submission, but it is not yet the final revision. It has a single-point gradient check and no training-loss reduction evidence.
