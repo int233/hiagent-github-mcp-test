@@ -1,15 +1,15 @@
-# HiAgent GitHub MCP Test Repository
+# Neural Network Modeling and Computing Static Evidence Demo
 
-This repository is a small, reproducible project for testing the HiAgent GitHub MCP plugin.
+This branch is a lightweight GitHub evidence sample for a course project in **神经网络建模与计算**.
 
-The project simulates a course project for **类脑工程**. It implements a lightweight Leaky Integrate-and-Fire (LIF) neuron simulation and a toy spike-based classifier workflow. The repository is intentionally simple so that GitHub MCP tools can read files, issues, pull requests, changed files, comments, reviews, and commit history.
+It demonstrates a simple static-analysis-friendly project for the topic **Backpropagation from Scratch**. The code implements a two-layer neural network, explicit `dW` / `db` gradients, a backward pass based on the chain rule, and a numerical gradient check. The platform should treat this branch as static evidence only: it can inspect files, source code, tests, and reports, but it should not claim that the experiment has been fully executed or GPU-validated.
 
 ## Course Context
 
-- Course: 类脑工程
-- Chapter: 第3章 脉冲神经网络
-- Task: 分析 LIF 模型参数对放电频率的影响
-- Related concepts: LIF 神经元模型, 脉冲神经网络, 时间编码, 放电率编码, STDP 学习规则
+- Course: 神经网络建模与计算
+- Chapter: 第2讲 神经网络与反向传播
+- Project theme: Backpropagation from Scratch
+- Related concepts: chain rule, forward pass, backward pass, `dW`, `db`, loss function, numerical gradient checking
 
 ## Repository Structure
 
@@ -19,17 +19,10 @@ The project simulates a course project for **类脑工程**. It implements a lig
 ├── requirements.txt
 ├── src/
 │   └── main.py
-├── experiments/
-│   └── snn_training_log.txt
-├── reports/
-│   └── experiment_report.md
-├── docs/
-│   ├── ISSUE_1.md
-│   ├── PR_1.md
-│   ├── REVIEW_COMMENT_1.md
-│   └── SETUP_AND_MCP_TEST.md
-└── patches/
-    └── pr_1_lif_fix.diff
+├── tests/
+│   └── test_backprop_static.py
+└── reports/
+    └── static_evidence_report.md
 ```
 
 ## Quick Start
@@ -37,30 +30,15 @@ The project simulates a course project for **类脑工程**. It implements a lig
 ```bash
 pip install -r requirements.txt
 python src/main.py
+pytest -q
 ```
 
-Expected output:
+Expected output includes a scalar loss, gradient tensor shapes, and a small numerical-gradient relative error.
 
-```text
-LIF simulation finished.
-spike_count=...
-mean_firing_rate_hz=...
-```
+## Static Evidence Checklist
 
-## Why This Repository Is Useful for MCP Testing
-
-Use this repository to test these GitHub MCP tools:
-
-- `get_file_contents`: read `README.md`, `src/main.py`, and `experiments/snn_training_log.txt`.
-- `list_commits`: inspect commit history after pushing multiple commits.
-- `list_issues` and `get_issue`: create Issue #1 using `docs/ISSUE_1.md`.
-- `list_pull_requests` and `get_pull_request`: create PR #1 using `docs/PR_1.md`.
-- `get_pull_request_files`: apply `patches/pr_1_lif_fix.diff` in a branch and open a PR.
-- `get_pull_request_comments` and `get_pull_request_reviews`: use `docs/REVIEW_COMMENT_1.md` as review content.
-
-## Suggested Test Question for HiAgent
-
-```text
-请读取我的 GitHub 仓库中的 README.md 和 src/main.py，判断这个项目是否适合作为《类脑工程》中“分析 LIF 模型参数对放电频率的影响”的课程项目，并指出还缺少哪些实验记录。
-```
-
+- The README states the course, chapter, target concept, and branch purpose.
+- The source file contains explicit `forward_pass`, `backward_pass`, `dW1`, `db1`, `dW2`, and `db2` variables.
+- The script prints a numerical gradient check for at least one parameter.
+- The test file checks shape consistency and validates one gradient by finite difference.
+- The report explains why this branch is static evidence and what still requires runtime verification.
