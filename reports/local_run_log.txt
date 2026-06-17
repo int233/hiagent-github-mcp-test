@@ -1,0 +1,22 @@
+Command:
+  python src/main.py
+
+Output:
+  Backpropagation static evidence demo finished.
+  initial_loss=0.692920
+  final_loss=0.001317
+  dW1_shape=(2, 3), db1_shape=(1, 3)
+  dW2_shape=(3, 1), db2_shape=(1, 1)
+  max_gradient_relative_error=2.10531701e-09
+  loss_history=0:0.6929, 250:0.0339, 500:0.0093, 750:0.0053, 1000:0.0037, 1250:0.0028, 1500:0.0023, 1750:0.0019, 2000:0.0017, 2250:0.0015, 2500:0.0013
+  predictions=[0, 1, 1, 0]
+
+Command:
+  pytest -q
+
+Output:
+  ....                                                                     [100%]
+  4 passed in 0.08s
+
+Boundary:
+  This log was generated locally for static evidence. Double Helix should still label GitHub analysis as static unless CI results are connected.
